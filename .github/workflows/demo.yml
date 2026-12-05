@@ -1,5 +1,5 @@
 
-name: Deploy PixeLTypE to GitHub Pages
+name: Deploy pixelChess to GitHub Pages
 
 on:
   push:
