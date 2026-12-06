@@ -85,8 +85,16 @@ nav {
     object-fit: contain;
     user-select: none;
     -webkit-user-drag: none;
-
     pointer-events: none;
+}
+.dragging-piece {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    object-fit: contain;
 }
 .row {
     display: flex;
@@ -102,6 +110,7 @@ main {
     justify-content: center;
 }
 #board {
+    position: relative;
     border: 2px solid var(--ink);
     cursor: grab;
 }
