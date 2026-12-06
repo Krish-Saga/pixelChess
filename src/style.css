@@ -1,0 +1,22 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+#navbar {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid black;
+}
+ul {
+    display: flex;
+    list-style-type: none;
+    gap: 3rem;
+    font-size: 1.2rem;
+    margin: 0 4rem;
+}
+#title {
+    margin: 2rem;
+}
