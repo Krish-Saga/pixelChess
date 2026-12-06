@@ -27,6 +27,12 @@ function boardinit() {
         placePiece(column, 8, "w", backRank[index]);
     });
 }
+function mvfloatingPiece(x, y) {
+    if (!floatingPiece) return;
+    floatingPiece.style.top = `${y - floatingPiece.offsetWidth / 2}px`;
+
+    floatingPiece.style.left = `${x - floatingPiece.offsetHeight / 2}px`;
+}
 async function main() {
     boardinit();
     board.addEventListener("pointerdown", (ev) => {
@@ -37,13 +43,35 @@ async function main() {
         if (!piece) return;
         draggedPiece = piece;
         sourceSquare = square;
-        floatingPiece = piece.cloneNode();
+        floatingPiece = piece.cloneNode(); // Floating piece copies the piece we  pick
         floatingPiece.classList.add("dragging-piece");
         const rect = square.getBoundingClientRect();
         floatingPiece.style.width = `${rect.width}px`;
         floatingPiece.style.height = `${rect.height}px`;
         document.body.appendChild(floatingPiece);
         piece.style.visibility = "hidden";
+        mvfloatingPiece(ev.clientX, ev.clientY);
+        ev.preventDefault();
+    });
+    document.addEventListener("pointermove", (ev) => {
+        if (!draggedPiece) return;
+        mvfloatingPiece(ev.clientX, ev.clientY);
+    });
+    document.addEventListener("pointerup", (ev) => {
+        if (!draggedPiece) return;
+        const target = document.elementFromPoint(ev.clientX, ev.clientY);
+        const FinishSquare = target?.closest(".square");
+        if (FinishSquare) {
+            if (FinishSquare !== sourceSquare) {
+                FinishSquare.querySelector(".piece")?.remove(); // removes the pices that is on the final square we are putting our piece at
+                FinishSquare.appendChild(draggedPiece);
+            }
+        }
+        draggedPiece.style.visibility = "visible";
+        floatingPiece.remove;
+        draggedPiece = null;
+        sourceSquare = null;
+        floatingPiece = null;
     });
 }
 main();
