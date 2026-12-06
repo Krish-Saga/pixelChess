@@ -74,6 +74,19 @@ nav {
 .square {
     width: 4rem;
     height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.piece {
+    width: 90%;
+    height: 90%;
+
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
 }
 .row {
     display: flex;
@@ -90,7 +103,6 @@ main {
 }
 #board {
     border: 2px solid var(--ink);
-    place-content: center;
     cursor: grab;
 }
 .row:nth-of-type(odd) .square:nth-of-type(odd) {
