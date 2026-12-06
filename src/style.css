@@ -1,3 +1,25 @@
+@font-face {
+    font-family: "Fayte";
+    src: url("/faytetest-regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Wizard";
+    src: url("/wizard-manse.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+:root {
+    --cream: #ebe6da;
+    --extra-creamy: #f3e5ab;
+    --ink: #050505;
+    --orchid-pink: #e55ac0;
+    --font-logo: "Fayte", sans-serif;
+    --font-main: "IBM Plex Mono", monospace;
+    --font-nav: "Wizard";
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -8,15 +30,78 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border: 2px solid black;
 }
 ul {
     display: flex;
     list-style-type: none;
-    gap: 3rem;
-    font-size: 1.2rem;
+    gap: 4rem;
     margin: 0 4rem;
 }
-#title {
+#title h1 {
     margin: 2rem;
+    font-family: var(--font-logo);
+    color: black;
+    font-size: 2.3rem;
+    letter-spacing: 0.2rem;
+    text-decoration: underline;
+}
+a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0 16px;
+    font-size: 2rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+a:hover {
+    background: rgba(255, 255, 255, 0.027);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 3px 3px 3px rgba(229, 90, 192, 0.89);
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--cream);
+    color: var(--ink);
+}
+nav {
+    font-family: var(--font-nav);
+}
+.square {
+    width: 4rem;
+    height: 4rem;
+}
+.row {
+    display: flex;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#board {
+    border: 2px solid var(--ink);
+    place-content: center;
+    cursor: grab;
+}
+.row:nth-of-type(odd) .square:nth-of-type(odd) {
+    background-color: var(--extra-creamy);
+}
+.row:nth-of-type(odd) .square:nth-of-type(even) {
+    background-color: #b7c0d8;
+}
+.row.row:nth-of-type(even) .square.square:nth-of-type(odd) {
+    background-color: #b7c0d8;
+}
+.row:nth-of-type(even) .square:nth-of-type(even) {
+    background-color: var(--extra-creamy);
 }

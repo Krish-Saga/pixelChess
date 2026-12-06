@@ -6,27 +6,109 @@
 		<meta name="description" content="">
 		<title>pixelChess</title>
 		<link rel="stylesheet" href="./src/style.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 	</head>
 	<body>
 		<header>
 			<div id="navbar">
 				<div id="title">
-					<h1>PixelChess</h1>
+					<h1>Pixel Chess</h1>
 				</div>
 				<nav>
 					<ul>
-						<li><a href="#home">Home</a></li>
+						<li><a href="./index.html">Home</a></li>
 						<li><a href="#About">About</a></li>
 					</ul>
 				</nav>
 			</div>
 		</header>
 		<main>
-			<div id="mainbox">
-				<img id="frontImg" src="public/chess.jpg" alt="Chess_board">
-				<div id="mainInfo"></div>
+			<div id="board">
+				<div class="row">
+					<div data-column="a" data-row="1" class="square"></div>
+					<div data-column="b" data-row="1" class="square"></div>
+					<div data-column="c" data-row="1" class="square"></div>
+					<div data-column="d" data-row="1" class="square"></div>
+					<div data-column="e" data-row="1" class="square"></div>
+					<div data-column="f" data-row="1" class="square"></div>
+					<div data-column="g" data-row="1" class="square"></div>
+					<div data-column="h" data-row="1" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="2" class="square"></div>
+					<div data-column="b" data-row="2" class="square"></div>
+					<div data-column="c" data-row="2" class="square"></div>
+					<div data-column="d" data-row="2" class="square"></div>
+					<div data-column="e" data-row="2" class="square"></div>
+					<div data-column="f" data-row="2" class="square"></div>
+					<div data-column="g" data-row="2" class="square"></div>
+					<div data-column="h" data-row="2" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="3" class="square"></div>
+					<div data-column="b" data-row="3" class="square"></div>
+					<div data-column="c" data-row="3" class="square"></div>
+					<div data-column="d" data-row="3" class="square"></div>
+					<div data-column="e" data-row="3" class="square"></div>
+					<div data-column="f" data-row="3" class="square"></div>
+					<div data-column="g" data-row="3" class="square"></div>
+					<div data-column="h" data-row="3" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="4" class="square"></div>
+					<div data-column="b" data-row="4" class="square"></div>
+					<div data-column="c" data-row="4" class="square"></div>
+					<div data-column="d" data-row="4" class="square"></div>
+					<div data-column="e" data-row="4" class="square"></div>
+					<div data-column="f" data-row="4" class="square"></div>
+					<div data-column="g" data-row="4" class="square"></div>
+					<div data-column="h" data-row="4" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="5" class="square"></div>
+					<div data-column="b" data-row="5" class="square"></div>
+					<div data-column="c" data-row="5" class="square"></div>
+					<div data-column="d" data-row="5" class="square"></div>
+					<div data-column="e" data-row="5" class="square"></div>
+					<div data-column="f" data-row="5" class="square"></div>
+					<div data-column="g" data-row="5" class="square"></div>
+					<div data-column="h" data-row="5" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="6" class="square"></div>
+					<div data-column="b" data-row="6" class="square"></div>
+					<div data-column="c" data-row="6" class="square"></div>
+					<div data-column="d" data-row="6" class="square"></div>
+					<div data-column="e" data-row="6" class="square"></div>
+					<div data-column="f" data-row="6" class="square"></div>
+					<div data-column="g" data-row="6" class="square"></div>
+					<div data-column="h" data-row="6" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="7" class="square"></div>
+					<div data-column="b" data-row="7" class="square"></div>
+					<div data-column="c" data-row="7" class="square"></div>
+					<div data-column="d" data-row="7" class="square"></div>
+					<div data-column="e" data-row="7" class="square"></div>
+					<div data-column="f" data-row="7" class="square"></div>
+					<div data-column="g" data-row="7" class="square"></div>
+					<div data-column="h" data-row="7" class="square"></div>
+				</div>
+				<div class="row">
+					<div data-column="a" data-row="8" class="square"></div>
+					<div data-column="b" data-row="8" class="square"></div>
+					<div data-column="c" data-row="8" class="square"></div>
+					<div data-column="d" data-row="8" class="square"></div>
+					<div data-column="e" data-row="8" class="square"></div>
+					<div data-column="f" data-row="8" class="square"></div>
+					<div data-column="g" data-row="8" class="square"></div>
+					<div data-column="h" data-row="8" class="square"></div>
+				</div>
 			</div>
 		</main>
 		<footer></footer>
+		<script src="src/main.js"></script>
 	</body>
 </html>
