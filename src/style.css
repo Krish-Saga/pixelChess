@@ -129,6 +129,9 @@ main {
     position: relative;
     border: 2px solid var(--ink);
     cursor: grab;
+
+    transform-origin: center center;
+    transition: transform 0.3s ease;
 }
 .row:nth-of-type(odd) .square:nth-of-type(odd) {
     background-color: var(--light-box);

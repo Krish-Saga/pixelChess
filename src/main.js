@@ -22,8 +22,12 @@ function placePiece(column, row, color, piece, value) {
     const img = document.createElement("img");
     if (value == true) {
         img.src = `${import.meta.env.BASE_URL}pieces3d/${color}${piece}.png`;
+        img.style.transform = "perspective(1000px) rotateX(10deg)";
+        board.style.transform = "perspective(1200px) rotateX(8deg)";
     } else {
         img.src = `${import.meta.env.BASE_URL}pieces/${color}${piece}.png`;
+        img.style.transform = "none";
+        board.style.transform = "none";
     }
 
     console.log(img.src);
