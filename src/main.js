@@ -5,25 +5,25 @@ let sourceSquare = null;
 let value = null;
 function togglePiece() {
     if (value !== true) {
-        value === true;
-
         console.log("coming here");
+        value = true;
     } else {
-        value == false;
+        value = false;
     }
-    console.log("working");
-    console.log(value);
+    boardinit();
 }
+window.togglePiece = togglePiece;
 function placePiece(column, row, color, piece, value) {
     const square = document.querySelector(
         `.square[data-column="${column}"][data-row="${row}"]`,
     );
 
+    console.log(value);
     const img = document.createElement("img");
     if (value == true) {
-        img.src = `/pieces3d/${color}${piece}.png`;
+        img.src = `${import.meta.env.BASE_URL}pieces3d/${color}${piece}.png`;
     } else {
-        img.src = `/pieces/${color}${piece}.png`;
+        img.src = `${import.meta.env.BASE_URL}pieces/${color}${piece}.png`;
     }
 
     console.log(img.src);
@@ -32,6 +32,9 @@ function placePiece(column, row, color, piece, value) {
     square.appendChild(img);
 }
 function boardinit() {
+    document.querySelectorAll(".square .piece").forEach((piece) => {
+        piece.remove();
+    });
     const backRank = ["r", "n", "b", "q", "k", "b", "n", "r"];
     const columns = ["a", "b", "c", "d", "e", "f", "g", "h"];
     columns.forEach((column, index) => {
@@ -51,6 +54,9 @@ function mvfloatingPiece(x, y) {
     floatingPiece.style.left = `${x - floatingPiece.offsetHeight / 2}px`;
 }
 async function main() {
+    document
+        .getElementById("toggle-piece")
+        .addEventListener("click", togglePiece);
     boardinit();
     board.addEventListener("pointerdown", (ev) => {
         if (ev.button !== 0) return;
