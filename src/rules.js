@@ -50,3 +50,5 @@ export function isPawnMove(fromRow, fromCol, toRow, toCol) {
     } // This funvtions captures pieces on the diagonal side like it's right or left
     return false;
 }
+
+// This code is not connected to the main file yet I'm still figuring it out that how am i gonna do it

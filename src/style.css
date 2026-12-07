@@ -45,6 +45,14 @@ ul {
     letter-spacing: 0.2rem;
     text-decoration: underline;
 }
+main h1 {
+    font-size: 1.3rem;
+    text-wrap: balance;
+    text-decoration: underline;
+}
+.note {
+    display: flex;
+}
 a {
     color: var(--ink);
     text-decoration: none;
@@ -91,7 +99,6 @@ nav {
     position: fixed;
     z-index: 999;
     pointer-events: none;
-
     user-select: none;
     -webkit-user-drag: none;
     object-fit: contain;
@@ -108,6 +115,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 2rem;
 }
 #board {
     position: relative;
