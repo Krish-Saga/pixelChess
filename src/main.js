@@ -68,7 +68,7 @@ async function main() {
             }
         }
         draggedPiece.style.visibility = "visible";
-        floatingPiece.remove;
+        floatingPiece.remove();
         draggedPiece = null;
         sourceSquare = null;
         floatingPiece = null;
