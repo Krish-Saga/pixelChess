@@ -12,6 +12,8 @@
     font-style: normal;
 }
 :root {
+    --light-box: #e8ddc5;
+    --dark-box: #9baf9f;
     --cream: #ebe6da;
     --extra-creamy: #f3e5ab;
     --ink: #050505;
@@ -123,14 +125,14 @@ main {
     cursor: grab;
 }
 .row:nth-of-type(odd) .square:nth-of-type(odd) {
-    background-color: var(--extra-creamy);
+    background-color: var(--light-box);
 }
 .row:nth-of-type(odd) .square:nth-of-type(even) {
-    background-color: #b7c0d8;
+    background-color: var(--dark-box);
 }
 .row.row:nth-of-type(even) .square.square:nth-of-type(odd) {
-    background-color: #b7c0d8;
+    background-color: var(--dark-box);
 }
 .row:nth-of-type(even) .square:nth-of-type(even) {
-    background-color: var(--extra-creamy);
+    background-color: var(--light-box);
 }
