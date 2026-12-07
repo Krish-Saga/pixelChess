@@ -53,6 +53,7 @@ main h1 {
     text-decoration: underline;
 }
 .note {
+    margin: 2rem;
     display: flex;
 }
 a {
@@ -77,6 +78,11 @@ body {
     font-family: var(--font-main);
     background-color: var(--cream);
     color: var(--ink);
+}
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 nav {
     font-family: var(--font-nav);
