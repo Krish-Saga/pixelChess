@@ -2,16 +2,33 @@ const board = document.getElementById("board");
 let draggedPiece = null;
 let floatingPiece = null;
 let sourceSquare = null;
-function placePiece(column, row, color, piece) {
+let value = null;
+function togglePiece() {
+    if (value !== true) {
+        value === true;
+
+        console.log("coming here");
+    } else {
+        value == false;
+    }
+    console.log("working");
+    console.log(value);
+}
+function placePiece(column, row, color, piece, value) {
     const square = document.querySelector(
         `.square[data-column="${column}"][data-row="${row}"]`,
     );
+
     const img = document.createElement("img");
-    img.src = `/pieces/${color}${piece}.png`;
-    img.alt = `${color}${piece}`;
+    if (value == true) {
+        img.src = `/pieces3d/${color}${piece}.png`;
+    } else {
+        img.src = `/pieces/${color}${piece}.png`;
+    }
+
     console.log(img.src);
-    img.classList.add("piece");
     img.draggable = false;
+    img.classList.add("piece");
     square.appendChild(img);
 }
 function boardinit() {
@@ -19,12 +36,12 @@ function boardinit() {
     const columns = ["a", "b", "c", "d", "e", "f", "g", "h"];
     columns.forEach((column, index) => {
         // Black pieces (top of the board)
-        placePiece(column, 1, "b", backRank[index]);
-        placePiece(column, 2, "b", "p");
+        placePiece(column, 1, "b", backRank[index], value);
+        placePiece(column, 2, "b", "p", value);
 
         // White pieces (bottom of the board)
-        placePiece(column, 7, "w", "p");
-        placePiece(column, 8, "w", backRank[index]);
+        placePiece(column, 7, "w", "p", value);
+        placePiece(column, 8, "w", backRank[index], value);
     });
 }
 function mvfloatingPiece(x, y) {
