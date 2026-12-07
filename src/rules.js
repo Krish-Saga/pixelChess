@@ -13,11 +13,13 @@ let currentTurn = "w";
 export function makeMove(fromRow, fromCol, toRow, toCol) {
     const piece = boardState[fromRow][fromCol];
     boardState[fromRow][fromCol] = null;
+    console.log(boardState);
     currentTurn = currentTurn === "w" ? "b" : "w";
     return true;
 } // This function moves the piece in the array but doesn't checks if it is legal or not for now
 
 export function isPawnMove(fromRow, fromCol, toRow, toCol) {
+    // This function is a pawn logic in chess
     const piece = boardState[fromRow][fromCol];
     if (!piece || piece[1] !== "p") return false;
     const direction = piece[0] === "w" ? -1 : 1;
@@ -32,6 +34,19 @@ export function isPawnMove(fromRow, fromCol, toRow, toCol) {
         target == null &&
         boardState[fromRow + direction][fromCol] === null
     ) {
+        console.log(boardState);
         return true;
     }
+    if (colDiff === 0 && rowDiff === direction && target == null) {
+        return true;
+    } // This function moves one square forward if it is a pawn
+    if (
+        Math.abs(colDiff) === 1 &&
+        rowDiff == direction &&
+        target !== null &&
+        target[0] !== piece[0]
+    ) {
+        return true;
+    } // This funvtions captures pieces on the diagonal side like it's right or left
+    return false;
 }
